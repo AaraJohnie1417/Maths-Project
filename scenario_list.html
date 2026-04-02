@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Simulations — DigitalSense{% endblock %}
+{% block content %}
+<section class="sim-shell">
+  <h1 class="reveal-up">Simulations</h1>
+  <p class="subhead reveal-up reveal-delay-1">Pick a scenario. One safe choice exists — learn from every option.</p>
+  <ul class="scenario-list">
+    {% for s in scenarios %}
+      <li class="reveal-up {% cycle 'reveal-delay-1' 'reveal-delay-2' 'reveal-delay-3' %}">
+        <a href="{% url 'scenario_play' s.slug %}">
+          <span class="scenario-title">{{ s.title }}</span>
+          <span class="badge badge-{{ s.category }}">{{ s.get_category_display }}</span>
+        </a>
+      </li>
+    {% empty %}
+      <li class="empty">No published scenarios yet. Ask an admin to add some in the admin panel.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

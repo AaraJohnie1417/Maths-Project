@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ scenario.title }} — DigitalSense{% endblock %}
+{% block content %}
+<article class="scenario card">
+  <p class="eyebrow reveal-up">{{ scenario.get_category_display }}</p>
+  <h1 class="reveal-up reveal-delay-1">{{ scenario.title }}</h1>
+  <div class="situation reveal-up reveal-delay-2">{{ scenario.situation|linebreaks }}</div>
+  <form method="post" class="choices-form reveal-up reveal-delay-2">
+    {% csrf_token %}
+    <fieldset>
+      <legend class="sr-only">Choose your action</legend>
+      {% for c in choices %}
+        <label class="choice {% cycle 'reveal-delay-1' 'reveal-delay-2' 'reveal-delay-3' %}">
+          <input type="radio" name="choice" value="{{ c.id }}" required>
+          <span>{{ c.label }}</span>
+        </label>
+      {% endfor %}
+    </fieldset>
+    <button type="submit" class="btn">Submit decision</button>
+  </form>
+  {% if not user.is_authenticated %}
+    <p class="hint reveal-up reveal-delay-3"><a href="{% url 'register' %}">Register</a> or <a href="{% url 'login' %}">sign in</a> to save attempts on your dashboard.</p>
+  {% endif %}
+</article>
+{% endblock %}

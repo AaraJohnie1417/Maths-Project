@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}AI Analyzer — DigitalSense{% endblock %}
+{% block content %}
+<section class="analyzer-shell">
+  <h1 class="reveal-up">AI Deepfake Analyzer</h1>
+  <p class="subhead reveal-up reveal-delay-1">
+    Paste suspicious text, transcript, caption, or forwarded message. The analyzer estimates deepfake/deception risk and explains the indicators.
+  </p>
+
+  <form method="post" class="card analyzer-form reveal-up reveal-delay-2">
+    {% csrf_token %}
+    <label>
+      Try it first: your prediction
+      <select name="user_guess">
+        <option value="">Select your own risk guess before AI result</option>
+        <option value="low risk" {% if user_guess == "low risk" %}selected{% endif %}>Low risk</option>
+        <option value="medium risk" {% if user_guess == "medium risk" %}selected{% endif %}>Medium risk</option>
+        <option value="high risk" {% if user_guess == "high risk" %}selected{% endif %}>High risk</option>
+      </select>
+    </label>
+
+    <div class="analyzer-grid">
+      <label>
+        Content type
+        <select name="content_type">
+          <option value="text" {% if content_type == "text" %}selected{% endif %}>Text / Post</option>
+          <option value="image" {% if content_type == "image" %}selected{% endif %}>Image caption/claim</option>
+          <option value="video" {% if content_type == "video" %}selected{% endif %}>Video transcript/claim</option>
+          <option value="audio" {% if content_type == "audio" %}selected{% endif %}>Audio transcript/claim</option>
+        </select>
+      </label>
+
+      <label>
+        Source URL (optional)
+        <input type="url" name="source_url" value="{{ source_url }}" placeholder="https://example.com/post">
+      </label>
+    </div>
+
+    <label>
+      Content to analyze
+      <textarea name="content" rows="8" required placeholder="Paste text or transcript here...">{{ content }}</textarea>
+    </label>
+
+    <button type="submit" class="btn">Analyze now</button>
+    <p class="hint analyzer-note">
+      Beta disclaimer: this is a signal-based assistant, not forensic proof. For high-stakes cases, always verify with trusted fact-check and source verification.
+    </p>
+  </form>
+
+  {% if result %}
+    <section class="card analyzer-result reveal-up reveal-delay-3">
+      <p class="eyebrow">Analysis outcome</p>
+      {% if user_guess %}
+        <p class="analyzer-guess {% if guess_match %}guess-good{% else %}guess-bad{% endif %}">
+          Your guess: <strong>{{ user_guess|title }}</strong>
+          {% if guess_match %}
+            — Nice! Your assessment matches the analyzer.
+          {% else %}
+            — Good attempt. Compare your reasoning with the signals below.
+          {% endif %}
+        </p>
+      {% endif %}
+      <div class="risk-line">
+        <strong>{{ result.label }}</strong>
+        <span class="risk-score">{{ result.score }} / 100</span>
+      </div>
+      <div class="risk-meter" role="img" aria-label="Risk score meter">
+        <span style="width: {{ result.score }}%;"></span>
+      </div>
+      <p class="analyzer-verdict">{{ result.verdict }}</p>
+
+      <h2>Why this result</h2>
+      <ul class="analyzer-reasons">
+        {% for reason in result.reasons %}
+          <li>{{ reason }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</section>
+{% endblock %}

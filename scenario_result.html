@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Result — {{ scenario.title }}{% endblock %}
+{% block content %}
+<article class="result">
+  <h1 class="reveal-up">{% if feedback.selected.is_correct %}Good call{% else %}Review this scenario{% endif %}</h1>
+  <p class="subhead reveal-up reveal-delay-1">{{ scenario.title }}</p>
+
+  <div class="feedback-box reveal-up reveal-delay-1 {% if feedback.selected.is_correct %}ok{% else %}warn{% endif %}">
+    <h2>Your choice</h2>
+    <p>{{ feedback.selected.label }}</p>
+    <p class="explanation">{{ feedback.selected.explanation|linebreaks }}</p>
+  </div>
+
+  {% if not feedback.selected.is_correct and feedback.correct_choice %}
+    <div class="feedback-box reveal-up reveal-delay-2 ok">
+      <h2>Safer action</h2>
+      <p>{{ feedback.correct_choice.label }}</p>
+      <p class="explanation">{{ feedback.correct_choice.explanation|linebreaks }}</p>
+    </div>
+  {% endif %}
+
+  {% if scenario.red_flags %}
+    <div class="red-flags reveal-up reveal-delay-2">
+      <h2>Red flags to remember</h2>
+      <p>{{ scenario.red_flags|linebreaks }}</p>
+    </div>
+  {% endif %}
+
+  <div class="next-actions reveal-up reveal-delay-3">
+    <a class="btn" href="{% url 'scenario_list' %}">More scenarios</a>
+    {% if user.is_authenticated %}
+      <a class="btn btn-ghost" href="{% url 'dashboard' %}">Dashboard</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

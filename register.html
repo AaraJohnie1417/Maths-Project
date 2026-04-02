@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register — DigitalSense{% endblock %}
+{% block content %}
+<section class="auth-shell">
+  <h1 class="reveal-up">Create account</h1>
+  <p class="subhead reveal-up reveal-delay-1">Save attempts and view your analytics dashboard.</p>
+  <form method="post" class="auth-form card narrow reveal-up reveal-delay-2">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <ul class="errors">{{ form.non_field_errors }}</ul>
+    {% endif %}
+    {% for field in form %}
+      <label>{{ field.label }}{{ field }}{% if field.help_text %}<span class="help">{{ field.help_text }}</span>{% endif %}
+        {% for err in field.errors %}<span class="errors">{{ err }}</span>{% endfor %}
+      </label>
+    {% endfor %}
+    <button type="submit" class="btn">Register</button>
+    <p class="hint">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block title %}DigitalSense — Digital literacy simulator{% endblock %}
+{% block content %}
+<div class="story-home">
+  <section class="story-section story-hero">
+    <div class="story-orb story-orb-one" data-parallax="0.22"></div>
+    <div class="story-orb story-orb-two" data-parallax="0.17"></div>
+    <div class="story-wrap">
+      <div class="hero-showcase">
+        <article class="hero-panel reveal-up reveal-delay-1">
+          <p class="story-kicker">DigitalSense learning experience</p>
+          <h1>Learn cyber judgment in an interactive way.</h1>
+          <p class="hero-copy">
+            Train with short decision moments, instant explanations, and a visual dashboard that makes
+            improvement easy to track.
+          </p>
+          <div class="story-chip-row">
+            <span class="story-chip">Phishing</span>
+            <span class="story-chip">Privacy</span>
+            <span class="story-chip">Misinformation</span>
+          </div>
+          <div class="story-actions">
+            <a class="btn" href="{% url 'scenario_list' %}">Start simulations</a>
+            {% if user.is_authenticated %}
+              <a class="btn btn-glass" href="{% url 'dashboard' %}">Open dashboard</a>
+            {% else %}
+              <a class="btn btn-glass" href="{% url 'register' %}">Create account</a>
+              <a class="btn btn-ghost" href="{% url 'login' %}">Sign in</a>
+            {% endif %}
+          </div>
+          <p class="hero-meta">{{ published_count }} scenario{{ published_count|pluralize }} ready right now.</p>
+        </article>
+        <aside class="hero-device reveal-up reveal-delay-2" aria-hidden="true">
+          <div class="device-frame">
+            <div class="device-header">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="device-feed">
+              <div class="feed-item feed-risk">Urgent account alert with suspicious link</div>
+              <div class="feed-item feed-safe">Secure path selected and verified</div>
+              <div class="feed-bars">
+                <span style="height: 62%"></span>
+                <span style="height: 84%"></span>
+                <span style="height: 50%"></span>
+                <span style="height: 74%"></span>
+                <span style="height: 90%"></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section story-metrics-section">
+    <div class="story-wrap">
+      <div class="story-metrics reveal-up">
+        <article class="metric-tile reveal-up reveal-delay-1">
+          <span class="metric-label">Simulation library</span>
+          <strong>{{ published_count }}</strong>
+        </article>
+        <article class="metric-tile reveal-up reveal-delay-2">
+          <span class="metric-label">Learning loop</span>
+          <strong>3-step</strong>
+        </article>
+        <article class="metric-tile reveal-up reveal-delay-3">
+          <span class="metric-label">Feedback speed</span>
+          <strong>Instant</strong>
+        </article>
+        <article class="metric-tile reveal-up reveal-delay-3">
+          <span class="metric-label">Skill tracking</span>
+          <strong>Live</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-wrap">
+      <header class="story-heading reveal-up">
+        <hr class="story-eyebrow-line">
+        <p class="story-kicker">Threat awareness map</p>
+      </header>
+      <div class="story-bento">
+        <article class="story-card story-bento-lead reveal-up reveal-delay-1">
+          <h2>See the pattern before it becomes a mistake.</h2>
+          <p>DigitalSense trains pattern recognition, not just memorized tips.</p>
+        </article>
+        <article class="story-card story-bento-spot reveal-up reveal-delay-2">
+          <h3>Phishing pressure</h3>
+          <p>Urgency, fear, and forced clicks.</p>
+        </article>
+        <article class="story-card story-bento-spot reveal-up reveal-delay-2">
+          <h3>Privacy traps</h3>
+          <p>Too much data requested in normal-looking flows.</p>
+        </article>
+        <article class="story-card story-bento-spot reveal-up reveal-delay-3">
+          <h3>Misinformation hooks</h3>
+          <p>Strong claims with no source quality.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-wrap">
+      <header class="story-heading reveal-up">
+        <hr class="story-eyebrow-line">
+        <p class="story-kicker">Interactive simulation flow</p>
+      </header>
+      <div class="story-process">
+        <article class="process-step reveal-up reveal-delay-1">
+          <span class="process-index">01</span>
+          <h3>Encounter</h3>
+          <p>Get a realistic message, post, or request.</p>
+        </article>
+        <article class="process-step reveal-up reveal-delay-2">
+          <span class="process-index">02</span>
+          <h3>Decide</h3>
+          <p>Choose how you would respond under pressure.</p>
+        </article>
+        <article class="process-step reveal-up reveal-delay-3">
+          <span class="process-index">03</span>
+          <h3>Improve</h3>
+          <p>Review instant explanation and safer next action.</p>
+        </article>
+      </div>
+      <div class="story-actions">
+        <a class="btn" href="{% url 'scenario_list' %}">Browse scenarios</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-wrap">
+      <header class="story-heading reveal-up">
+        <hr class="story-eyebrow-line">
+        <p class="story-kicker">Analytics dashboard preview</p>
+      </header>
+      <div class="story-split">
+        <article class="story-card reveal-up reveal-delay-1">
+          <h2>Visual proof of progress.</h2>
+          <p>Track strengths by category and return to practice where your signal is weakest.</p>
+          <div class="story-actions">
+            {% if user.is_authenticated %}
+              <a class="btn" href="{% url 'dashboard' %}">View dashboard</a>
+            {% else %}
+              <a class="btn" href="{% url 'register' %}">Unlock dashboard</a>
+            {% endif %}
+          </div>
+        </article>
+        <article class="story-card dashboard-preview reveal-up reveal-delay-2" aria-hidden="true">
+          <div class="preview-graph">
+            <span style="height: 54%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 84%"></span>
+            <span style="height: 92%"></span>
+          </div>
+          <div class="preview-list">
+            <div><span>Phishing checks</span><b>Strong</b></div>
+            <div><span>Privacy checks</span><b>Growing</b></div>
+            <div><span>Misinformation checks</span><b>Focus</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-wrap">
+      <header class="story-heading reveal-up">
+        <hr class="story-eyebrow-line">
+        <p class="story-kicker">Designed for momentum</p>
+      </header>
+      <div class="story-grid story-grid-4">
+        <article class="story-card reveal-up reveal-delay-1">
+          <h3>Short sessions</h3>
+          <p>Fast rounds keep learning consistent.</p>
+        </article>
+        <article class="story-card reveal-up reveal-delay-2">
+          <h3>Clear feedback</h3>
+          <p>Explanations are specific and practical.</p>
+        </article>
+        <article class="story-card reveal-up reveal-delay-3">
+          <h3>Safe experimentation</h3>
+          <p>Practice choices without real-world risk.</p>
+        </article>
+        <article class="story-card reveal-up reveal-delay-3">
+          <h3>Continuous tracking</h3>
+          <p>Progress data supports smarter practice.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story-section story-cta">
+    <div class="story-wrap reveal-up reveal-delay-1">
+      <div class="cta-shell">
+        <div>
+          <p class="story-kicker">Ready to begin</p>
+          <h2>Start one scenario. Build a lasting security instinct.</h2>
+          <p>
+            Go from uncertainty to confident digital decisions with a visual, guided learning loop.
+          </p>
+        </div>
+        <div class="story-actions">
+          <a class="btn" href="{% url 'scenario_list' %}">Start now</a>
+          {% if user.is_authenticated %}
+            <a class="btn btn-glass" href="{% url 'dashboard' %}">Go to dashboard</a>
+          {% else %}
+            <a class="btn btn-glass" href="{% url 'register' %}">Create free account</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

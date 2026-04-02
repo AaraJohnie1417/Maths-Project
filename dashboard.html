@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — DigitalSense{% endblock %}
+{% block content %}
+<section class="dashboard-shell">
+<h1 class="reveal-up">Your dashboard</h1>
+<p class="subhead reveal-up reveal-delay-1">Overall literacy score, category performance, and recent activity.</p>
+
+<section class="stats-row reveal-up reveal-delay-1">
+  <div class="stat card reveal-up reveal-delay-1">
+    <span class="stat-label">Attempts</span>
+    <span class="stat-value">{{ total_attempts }}</span>
+  </div>
+  <div class="stat card reveal-up reveal-delay-2">
+    <span class="stat-label">Correct</span>
+    <span class="stat-value">{{ correct_count }}</span>
+  </div>
+  <div class="stat card highlight reveal-up reveal-delay-3">
+    <span class="stat-label">Accuracy</span>
+    <span class="stat-value">{{ accuracy }}%</span>
+  </div>
+</section>
+
+{% if weak_areas %}
+  <div class="weak-banner reveal-up reveal-delay-2">
+    <strong>Focus areas:</strong> {{ weak_areas|join:", " }} — accuracy under 60% in these categories.
+  </div>
+{% endif %}
+
+{{ chart_category|json_script:"chart-category-data" }}
+{{ chart_trend|json_script:"chart-trend-data" }}
+
+<section class="charts reveal-up reveal-delay-2">
+  <div class="card chart-card reveal-up reveal-delay-1">
+    <h2>Category performance</h2>
+    <canvas id="chartCategory" height="220"></canvas>
+  </div>
+  <div class="card chart-card reveal-up reveal-delay-2">
+    <h2>7-day trend (daily accuracy)</h2>
+    <canvas id="chartTrend" height="220"></canvas>
+  </div>
+</section>
+
+<section class="card reveal-up reveal-delay-2">
+  <h2>Category breakdown</h2>
+  <table class="data-table">
+    <thead>
+      <tr><th>Category</th><th>Attempts</th><th>Correct</th><th>Accuracy</th></tr>
+    </thead>
+    <tbody>
+      {% for row in category_rows %}
+        <tr>
+          <td>{{ row.label }}</td>
+          <td>{{ row.total }}</td>
+          <td>{{ row.correct }}</td>
+          <td>{{ row.accuracy }}%</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card reveal-up reveal-delay-3">
+  <h2>Recent attempts</h2>
+  {% if recent_attempts %}
+    <ul class="attempt-list">
+      {% for a in recent_attempts %}
+        <li>
+          <span class="{% if a.is_correct %}ok{% else %}bad{% endif %}">{% if a.is_correct %}✓{% else %}✗{% endif %}</span>
+          <span>{{ a.scenario.title }}</span>
+          <span class="muted">{{ a.created_at|date:"M j, Y H:i" }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No attempts yet. <a href="{% url 'scenario_list' %}">Run a simulation</a>.</p>
+  {% endif %}
+</section>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const categoryPayload = JSON.parse(document.getElementById('chart-category-data').textContent);
+  const trendPayload = JSON.parse(document.getElementById('chart-trend-data').textContent);
+  const common = {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: {
+      duration: 900,
+      easing: 'easeOutCubic'
+    },
+    transitions: {
+      active: {
+        animation: {
+          duration: 320
+        }
+      }
+    },
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + '%' } }
+    }
+  };
+  new Chart(document.getElementById('chartCategory'), {
+    type: 'bar',
+    data: {
+      labels: categoryPayload.labels,
+      datasets: [{
+        label: 'Accuracy',
+        data: categoryPayload.data,
+        backgroundColor: ['#2563eb', '#7c3aed', '#db2777'],
+        borderRadius: 10,
+      }]
+    },
+    options: common
+  });
+  new Chart(document.getElementById('chartTrend'), {
+    type: 'line',
+    data: {
+      labels: trendPayload.labels,
+      datasets: [{
+        label: 'Daily accuracy',
+        data: trendPayload.data,
+        borderColor: '#0f766e',
+        backgroundColor: 'rgba(15, 118, 110, 0.15)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 3,
+        pointHoverRadius: 5,
+      }]
+    },
+    options: common
+  });
+</script>
+{% endblock %}
